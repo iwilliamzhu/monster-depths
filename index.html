@@ -13,6 +13,9 @@
 <body>
 <div id="game">
 
+  <canvas id="game-canvas"></canvas>
+  <div id="canvas-fade"></div>
+
   <!-- TITLE -->
   <div id="title-screen" class="screen active">
     <div class="title-content">
@@ -36,7 +39,7 @@
       <div class="class-card" onclick="selectClass('warrior')">
         <div class="class-emoji">⚔️</div>
         <h3>WARRIOR</h3>
-        <p class="class-desc">Tank with stuns & buffs</p>
+        <p class="class-desc">Tank with stuns &amp; buffs</p>
         <div class="class-stats">
           <div><span class="stat-icon">❤️</span> 120 HP</div>
           <div><span class="stat-icon">⚡</span> 15 ATK</div>
@@ -60,7 +63,7 @@
       <div class="class-card" onclick="selectClass('rogue')">
         <div class="class-emoji">🗡️</div>
         <h3>ROGUE</h3>
-        <p class="class-desc">Fast crits & deadly poison</p>
+        <p class="class-desc">Fast crits &amp; deadly poison</p>
         <div class="class-stats">
           <div><span class="stat-icon">❤️</span> 90 HP</div>
           <div><span class="stat-icon">⚡</span> 18 ATK</div>
@@ -73,95 +76,24 @@
     <button class="btn btn-back" onclick="showScreen('title-screen')">◀ BACK</button>
   </div>
 
-  <!-- MAP -->
-  <div id="map-screen" class="screen">
-    <div class="map-header">
-      <div id="map-player-info" class="player-mini"></div>
-      <div id="map-floor-label" class="floor-label">FLOOR 1</div>
-      <div id="map-gold" class="gold-display">💰 0</div>
-    </div>
-    <div id="map-container" class="map-container"></div>
-    <div class="map-legend">
-      <span>⚔️ Fight</span><span>☠️ Elite</span><span>🏪 Shop</span>
-      <span>🔥 Rest</span><span>💎 Treasure</span><span>👑 Boss</span>
-    </div>
-  </div>
-
-  <!-- COMBAT -->
-  <div id="combat-screen" class="screen">
-    <div class="combat-header">
-      <div id="combat-info-left" class="combat-info">FLOOR 1 · ROOM 1</div>
-      <div id="combat-score-display" class="combat-info">SCORE: 0</div>
-    </div>
-
-    <div class="battle-arena">
-      <div class="combatant monster-side" id="monster-panel">
-        <div id="monster-name" class="combatant-name">SLIME</div>
-        <div id="monster-sprite" class="sprite monster-sprite-el">🟢</div>
-        <div id="monster-status-effects" class="status-effects"></div>
-        <div class="bars">
-          <div class="bar-label"><span>HP</span><span id="monster-hp-text">30/30</span></div>
-          <div class="bar-track"><div id="monster-hp-bar" class="bar-fill bar-enemy" style="width:100%"></div></div>
-        </div>
-        <div id="monster-stats-display" class="mini-stats"></div>
-      </div>
-
-      <div class="vs-col">
-        <div class="vs-text">VS</div>
-        <div id="damage-popup" class="damage-popup hidden"></div>
-      </div>
-
-      <div class="combatant player-side" id="player-panel">
-        <div id="combat-player-name" class="combatant-name">WARRIOR</div>
-        <div id="player-sprite" class="sprite player-sprite-el">⚔️</div>
-        <div id="player-status-effects" class="status-effects"></div>
-        <div class="bars">
-          <div class="bar-label"><span>HP</span><span id="player-hp-text">120/120</span></div>
-          <div class="bar-track"><div id="player-hp-bar" class="bar-fill bar-player" style="width:100%"></div></div>
-        </div>
-        <div class="bars">
-          <div class="bar-label"><span>MP</span><span id="player-mp-text">40/40</span></div>
-          <div class="bar-track"><div id="player-mp-bar" class="bar-fill bar-mp" style="width:100%"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="battle-log" class="battle-log">
-      <div class="log-entry log-system">The battle begins!</div>
-    </div>
-
-    <div id="combat-actions" class="combat-actions">
-      <button class="btn btn-attack" onclick="playerAction('attack')">⚔️ ATTACK</button>
-      <div id="skill-buttons"></div>
-      <button class="btn btn-item" onclick="toggleItemMenu()">🎒 ITEM</button>
-      <button class="btn btn-flee" onclick="playerAction('flee')">💨 FLEE</button>
-    </div>
-
-    <div id="item-menu" class="item-menu hidden">
-      <div class="item-menu-title">USE ITEM</div>
-      <div id="item-menu-list"></div>
-      <button class="btn" onclick="toggleItemMenu()">◀ BACK</button>
-    </div>
-  </div>
-
-  <!-- LOOT -->
-  <div id="loot-screen" class="screen">
+  <!-- LOOT OVERLAY -->
+  <div id="loot-overlay" class="overlay hidden">
     <h2 class="screen-title">🎁 CHOOSE YOUR REWARD</h2>
     <p class="screen-sub">Pick one item:</p>
     <div id="loot-cards" class="loot-cards"></div>
     <button class="btn" onclick="skipLoot()">SKIP REWARD</button>
   </div>
 
-  <!-- SHOP -->
-  <div id="shop-screen" class="screen">
+  <!-- SHOP OVERLAY -->
+  <div id="shop-overlay" class="overlay hidden">
     <h2 class="screen-title">🏪 MERCHANT'S SHOP</h2>
     <div class="shop-gold-banner">💰 Your Gold: <span id="shop-player-gold">0</span></div>
     <div id="shop-items" class="shop-items"></div>
     <button class="btn" onclick="leaveShop()">◀ LEAVE SHOP</button>
   </div>
 
-  <!-- REST -->
-  <div id="rest-screen" class="screen">
+  <!-- REST OVERLAY -->
+  <div id="rest-overlay" class="overlay hidden">
     <h2 class="screen-title">🔥 CAMPFIRE</h2>
     <p class="screen-sub">Choose how to spend your rest:</p>
     <div class="rest-options">
@@ -178,14 +110,6 @@
     </div>
     <button class="btn" onclick="leaveRest()">◀ CONTINUE</button>
     <div id="rest-message" class="rest-message"></div>
-  </div>
-
-  <!-- TREASURE -->
-  <div id="treasure-screen" class="screen">
-    <h2 class="screen-title">💎 TREASURE CHEST</h2>
-    <p class="screen-sub">You found a chest!</p>
-    <div id="treasure-content" class="treasure-content"></div>
-    <button class="btn" onclick="leaveTreasure()">◀ CONTINUE</button>
   </div>
 
   <!-- GAME OVER -->
@@ -206,6 +130,13 @@
       <div id="victory-stats" class="end-stats"></div>
       <button class="btn btn-primary" onclick="showScreen('title-screen')">▶ PLAY AGAIN</button>
     </div>
+  </div>
+
+  <!-- MOBILE SKILL BUTTONS -->
+  <div id="skill-btn-container" class="skill-btn-container hidden">
+    <button class="skill-btn" id="skill-btn-0" onclick="activateSkill(0)"></button>
+    <button class="skill-btn" id="skill-btn-1" onclick="activateSkill(1)"></button>
+    <button class="skill-btn" id="skill-btn-2" onclick="activateSkill(2)"></button>
   </div>
 
 </div>
